@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBI Solution Studio (MSS) — Requirement Ingress</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800 font-sans p-6">
+
+  <div class="max-w-4xl mx-auto space-y-6">
+
+    <!-- Header -->
+    <header class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex justify-between items-center">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">MBI Solution Studio (MSS)</h1>
+        <p class="text-xs text-slate-500">Phase 1: Project Setup & Requirement Ingestion Module</p>
+      </div>
+      <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full font-medium">Ingress Layer</span>
+    </header>
+
+    <!-- Main Ingress Form -->
+    <main class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
+
+      <!-- SECTION 1: PROJECT INITIALIZATION -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wider border-b border-slate-100 pb-2">
+          1. Project Selection
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="projectNameInput" class="block text-xs font-semibold text-slate-600 mb-1">
+              Start New Project Name
+            </label>
+            <input type="text" id="projectNameInput" placeholder="e.g. Diploma Certificate Verification" class="w-full text-sm p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+          <div>
+            <label for="existingProjectSelect" class="block text-xs font-semibold text-slate-600 mb-1">
+              Select Existing / Draft Project
+            </label>
+            <select id="existingProjectSelect" class="w-full text-sm p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white">
+              <option value="">-- Select an existing draft --</option>
+              <option value="MSS-PROJ-1001">Diploma Certificate Verification (Draft)</option>
+              <option value="MSS-PROJ-1002">Supply Chain Material Traceability (Draft)</option>
+              <option value="MSS-PROJ-1003">Document Multi-Sign Approval Flow (Draft)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: REQUIREMENT TEXT PROMPT -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wider border-b border-slate-100 pb-2">
+          2. Describe Requirements
+        </h2>
+        <div>
+          <label for="requirementPrompt" class="block text-xs font-semibold text-slate-600 mb-1">
+            Requirement Prompt
+          </label>
+          <textarea id="requirementPrompt" rows="6" placeholder="Describe your application objectives, target users, and business workflows..." class="w-full text-sm p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+        </div>
+      </section>
+
+      <!-- SECTION 3: ATTACHMENTS -->
+      <section class="space-y-4">
+        <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wider border-b border-slate-100 pb-2">
+          3. Supporting Documents (Optional)
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div data-doc="doc1" class="doc-card border border-slate-300 rounded-lg p-3 cursor-pointer hover:border-blue-500 transition text-center space-y-1">
+            <div class="text-xs font-semibold">📄 Requirements_v1.pdf</div>
+            <div class="status text-[10px] text-slate-400">Click to attach</div>
+          </div>
+          <div data-doc="doc2" class="doc-card border border-slate-300 rounded-lg p-3 cursor-pointer hover:border-blue-500 transition text-center space-y-1">
+            <div class="text-xs font-semibold">📄 Process_Workflow.png</div>
+            <div class="status text-[10px] text-slate-400">Click to attach</div>
+          </div>
+          <div data-doc="doc3" class="doc-card border border-slate-300 rounded-lg p-3 cursor-pointer hover:border-blue-500 transition text-center space-y-1">
+            <div class="text-xs font-semibold">📄 Tender_Proposal.docx</div>
+            <div class="status text-[10px] text-slate-400">Click to attach</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBMIT ACTION -->
+      <div class="pt-4 border-t border-slate-100 flex justify-end">
+        <button id="submitBtn" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-6 py-3 rounded-lg transition duration-150 flex items-center gap-2">
+          <span>Submit Requirements</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- OUTPUT PAYLOAD -->
+    <div id="outputContainer" class="hidden bg-slate-900 text-emerald-400 p-5 rounded-xl border border-slate-800 space-y-2">
+      <div class="flex justify-between items-center text-xs text-slate-400 border-b border-slate-800 pb-2">
+        <span>Generated Ingress Payload (Simulated API Bundle)</span>
+        <span class="text-emerald-400">STATUS: READY FOR AI ENGINE</span>
+      </div>
+      <pre id="jsonOutput" class="font-mono text-xs overflow-x-auto whitespace-pre-wrap"></pre>
+    </div>
+
+  </div>
+
+  <!-- Include Class Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

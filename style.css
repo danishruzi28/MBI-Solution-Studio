@@ -1,0 +1,9 @@
+/* Custom class modifiers */
+.doc-card.attached {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.doc-card.attached .status {
+  color: #2563eb;
+}
